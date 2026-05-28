@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS3 Image Manipulation Portfolio</title>
+    <style>
+        /* 1. GLOBAL STYLES */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 { color: #333; margin-bottom: 40px; }
+
+        /* 2. GALLERY GRID LAYOUT */
+        /* Creates a responsive grid of 3 columns */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+        }
+
+        .label {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #555;
+            display: block;
+        }
+
+        /* 3. CSS3 MANIPULATION TECHNIQUES */
+
+        /* Project 1: Vintage Sepia Filter */
+        .sepia-effect { filter: sepia(80%) contrast(1.2); }
+
+        /* Project 2: Grayscale & Blur */
+        .grayscale-blur { filter: grayscale(100%) blur(2px); }
+
+        /* Project 3: Modern Hue Rotation */
+        .hue-shift { filter: hue-rotate(90deg) brightness(1.1); }
+
+        /* Project 4: Floating Drop Shadow (follows image shape) */
+        .shadow-effect { filter: drop-shadow(12px 12px 15px rgba(0,0,0,0.5)); }
+
+        /* Project 5: Inverted Colors (High Contrast) */
+        .inverted { filter: invert(100%) contrast(150%); }
+
+        /* Project 6: THE FOOTBALL FIELD OVERLAY */
+        /* Uses multiple backgrounds to layer the tic-tac-toe grid on the field */
+        .football-project {
+            height: 200px; /* Adjust based on your image size */
+            background-image: 
+                url('tic-tac-toe.png'), 
+                url('football_field.jpg');
+            background-position: center;
+            background-size: contain, cover; /* Tic-tac-toe stays contained, field covers */
+            background-repeat: no-repeat;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CSS3 Image Manipulation Portfolio</h1>
+
+    <div class="gallery-grid">
+        
+        <!-- Project 1 -->
+        <div class="project-card">
+            <img src="butterfly.jpg" class="sepia-effect" alt="Vintage Filter">
+            <span class="label">Project 1: Sepia Vintage</span>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+            <img src="theater_stage.jpg" class="grayscale-blur" alt="Grayscale Blur">
+            <span class="label">Project 2: Grayscale & Blur</span>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+            <img src="dinosaur.png" class="hue-shift" alt="Hue Rotation">
+            <span class="label">Project 3: Hue Shift</span>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card">
+            <img src="seagull.png" class="shadow-effect" alt="Drop Shadow">
+            <span class="label">Project 4: Shape-Based Shadow</span>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card">
+            <img src="penguins.jpg" class="inverted" alt="Inverted Colors">
+            <span class="label">Project 5: Color Inversion</span>
+        </div>
+
+        <!-- Project 6: Football Field & Tic-Tac-Toe -->
+        <div class="project-card">
+            <div class="football-project"></div>
+            <span class="label">Project 6: Football Field Overlay</span>
+        </div>
+
+    </div>
+
+</body>
+</html>
